@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>锦云幻月の工具箱</title>
+  <style>
+    :root {
+      --crystal-bg: linear-gradient(135deg, #fdeff6, #f4ecff, #eaf4ff, #fff5f9);
+      --crystal-surface: rgba(255, 255, 255, 0.28);
+      --crystal-border: rgba(255, 255, 255, 0.55);
+      --crystal-shadow: 0 8px 24px rgba(31, 38, 135, 0.22);
+      --crystal-text: #2c2a35;
+      --crystal-accent: #b3145e;
+      --crystal-disabled-bg: rgba(210, 210, 220, 0.35);
+      --crystal-disabled-text: rgba(100, 100, 110, 0.75);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+
+      -webkit-touch-callout: none;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Roboto", "Noto Sans SC", sans-serif;
+      color: var(--crystal-text);
+      padding: 28px;
+      background: var(--crystal-bg);
+      background-size: 300% 300%;
+      animation: crystalFlow 12s ease infinite;
+    }
+
+    @keyframes crystalFlow {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 30px;
+      font-weight: 500;
+      margin-bottom: 26px;
+      color: #b3145e;
+      text-shadow: 0 2px 12px rgba(179, 20, 94, 0.18);
+      letter-spacing: 1px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      gap: 14px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .tile {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 112px;
+      border-radius: var(--radius);
+      text-decoration: none;
+      color: var(--crystal-text);
+      overflow: hidden;
+
+      background: #ffffff;
+      border: 1px solid var(--crystal-accent);
+     
+
+      transition: 0.4s;
+    }
+
+    .tile::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 45%;
+      background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0),
+        rgba(255, 255, 255, 0)
+      );
+      pointer-events: none;
+    }
+
+    .tile:hover {
+      background: var(--crystal-accent);
+      box-shadow: 0 12px 30px rgba(179, 20, 94, 0.35);
+    }
+
+    .tile:hover .num,
+    .tile:hover .label {
+      color: #ffffff;
+      text-shadow: none;
+    }
+
+    .tile .num {
+      font-size: 54px;
+      font-weight: 500;
+      color: var(--crystal-accent);
+      line-height: 1.1;
+      text-shadow: none;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .tile .label {
+      font-size: 19px;
+      font-weight: 900;
+      margin-top: 3px;
+      color: var(--crystal-accent);
+    }
+
+    .tile.disabled {
+      background: var(--crystal-disabled-bg);
+      color: var(--crystal-disabled-text);
+      border-color: rgba(255, 255, 255, 0.28);
+      pointer-events: none;
+    }
+
+    .tile.disabled .num,
+    .tile.disabled .label {
+      color: var(--crystal-disabled-text);
+      text-shadow: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>锦云幻月の工具箱</h1>
+
+  <div class="grid" id="grid"></div>
+
+  <script>
+    const total = 48;
+
+    const links = {
+      1: { url: "https://space.bilibili.com/3747589950279380", label: "本人B站主页" },
+      2: { url: "https://temp-number.com", label: "虚拟号码A" },
+      3: { url: "https://receive-smss.com/", label: "虚拟号码B" },
+      4: { url: "https://smstome.com/", label: "虚拟号码C" },
+      5: { url: "https://receive-sms-free.cc/", label: "虚拟号码D" },
+      6: { url: "https://oksms.org/", label: "虚拟号码E" },
+      7: { url: "https://freephonenum.com/", label: "虚拟号码F" },
+      8: { url: "https://temporary-phone-number.com/", label: "虚拟号码G" },
+      9: { url: "https://www.zdaye.com/free/", label: "代理IP" },
+      10: { url: "https://www.lddgo.net/network/getmyip", label: "检测IP" },
+      11: { url: "https://www.temptom.com/zh/", label: "临时邮箱A" },
+     12: { url: "https://tempmail.ing/zh-CN/", label: "临时邮箱B" },
+     13: { url: "https://tzxb.lanzoul.com/iEPD63og2x9i", label: "屏蔽iOS更新" },
+     14: { url: "https://itdog.cn", label: "itdog" },
+     15: { url: "https://huanyue86.github.io/battle-flash/", label: "红心大战" },
+     16: { url: "https://picui.cn/upload", label: "PICUI图床" },
+     17: { url: "https://3dtank.com/play/", label: "3D坦克国服" },
+     18: { url: "https://tankionline.com/play/", label: "3D坦克外服" },
+     19: { url: "https://test.tankionline.com", label: "3D坦克测服" },
+     20: { url: "https://talklive.app/chat", label: "TalkLive" },
+     21: { url: "https://snapany.com/zh/start", label: "SnapAny" },
+     22: { url: "https://www.xiazaitool.com/", label: "下载狗" },
+     23: { url: "https://appetize.io/demo", label: "Appetize" },
+24: { url: "https://www.toolhelper.cn/Image/ImageToIco", label: "图片转ico" },
+25: { url: "https://yinyueku.cn", label: "音乐库A" },
+26: { url: "https://2t58.com", label: "音乐库B" },
+27: { url: "https://www.freeconvert.com/zh-CN/", label: "格式转换器" },
+28: { url: "https://microsoftedge.microsoft.com/addons/detail/%E7%8C%AB%E6%8A%93/oohmdefbjalncfplafanlagojlakmjci?hl=zh-CN", label: "Edge猫抓" },
+29: { url: "https://microsoftedge.microsoft.com/addons/detail/proxy-switchyomega-3-zer/dmaldhchmoafliphkijbfhaomcgglmgd?hl=zh-CN", label: "Edge代理器" },
+30: { url: "https://massgrave.dev/", label: "MAS激活" },
+31: { url: "https://next.itellyou.cn", label: "Win系统下载" },
+32: { url: "https://www.officetool.plus/zh-cn/introduction/download.html", label: "Office下载" },
+33: { url: "https://wenshushu.cn", label: "文叔叔" },
+34: { url: "https://easychuan.cn", label: "轻松传" },
+35: { url: "https://qianwen.com", label: "千问" },
+36: { url: "https://wenxin.baidu.com", label: "文心" },
+37: { url: "https://ai.csdn.net/models/detail/chat?modelId=deepseek-flash", label: "星图" },
+38: { url: "https://aigei.com", label: "爱给" },
+39: { url: "https://obsproject.com/", label: "OBS" },
+40: { url: "https://betahub.cn/", label: "尝鲜派" },
+41: { url: "https://github.com", label: "GitHub" },
+42: { url: "https://www.cloudflare-cn.com/developer-platform/products/pages/", label: "pages.dev" },
+43: { url: "https://www.w3school.com.cn/html/index.asp", label: "w3school" },
+44: { url: "https://code.visualstudio.com/download", label: "VS Code" },
+45: { url: "https://testufo.com/", label: "FPS测试" },
+46: { url: "https://login.live.com/", label: "Outlook" },
+47: { url: "https://www.cnblogs.com/jianheng/p/17795434.html", label: "Win停更A" },
+      48: { url: "https://zhuanlan.zhihu.com/p/642914883", label: "Win停更B" }
+    };
+
+    const grid = document.getElementById("grid");
+
+    for (let i = 1; i <= total; i++) {
+      const item = links[i];
+      const hasLink = item && item.url;
+
+      const tile = document.createElement(hasLink ? "a" : "div");
+
+      tile.className = "tile" + (hasLink ? "" : " disabled");
+
+      if (hasLink) {
+        tile.href = item.url;
+      }
+
+      tile.innerHTML = `
+        <span class="num">${i}</span>
+        <span class="label">${hasLink ? item.label : ""}</span>
+      `;
+
+      grid.appendChild(tile);
+    }
+
+    document.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("copy", function (e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener("selectstart", function (e) {
+      e.preventDefault();
+    });
+  </script>
+
+</body>
+</html>
